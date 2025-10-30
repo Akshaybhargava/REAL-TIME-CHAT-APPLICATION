@@ -20,7 +20,9 @@ const app = express();
 const server = http.createServer(app);
 const io = socketIo(server, {
   cors: {
-    origin: ["http://localhost:3000", "http://127.0.0.1:3000", "http://192.168.29.125:3000"],
+    origin: process.env.NODE_ENV === 'production' 
+      ? true  // Allow all origins in production (Heroku handles this)
+      : ["http://localhost:3000", "http://127.0.0.1:3000", "http://192.168.29.125:3000"],
     methods: ["GET", "POST"],
     credentials: true
   },
