@@ -1,0 +1,18 @@
+.chat-app {
+  display: flex;
+  height: 100vh;
+  background: #f8f9fa;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .chat-app {
+    flex-direction: column;
+  }
+}

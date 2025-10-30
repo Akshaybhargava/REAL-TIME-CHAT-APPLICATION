@@ -1,0 +1,457 @@
+.enhanced-message-input {
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
+  padding: 16px 20px;
+}
+
+.input-form {
+  position: relative;
+}
+
+.input-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  background: var(--bg-secondary);
+  border-radius: 24px;
+  padding: 8px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.input-container:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.attachment-section {
+  position: relative;
+}
+
+.attachment-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.attachment-button:hover,
+.attachment-button.active {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.attachments-menu {
+  position: absolute;
+  bottom: 50px;
+  left: 0;
+  background: var(--bg-primary);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 4px 20px var(--shadow-medium);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 120px;
+  z-index: 10;
+}
+
+.attachments-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-size: 0.9rem;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.attachments-menu button:hover {
+  background: var(--bg-tertiary);
+}
+
+.attachments-menu button.recording {
+  background: var(--error-color);
+  color: white;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+.text-input-section {
+  flex: 1;
+  position: relative;
+}
+
+.message-textarea {
+  width: 100%;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: none;
+  padding: 8px 12px;
+  line-height: 1.4;
+  max-height: 120px;
+  overflow-y: auto;
+  color: var(--text-primary);
+}
+
+.message-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.char-counter {
+  position: absolute;
+  bottom: 4px;
+  right: 8px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.emoji-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.emoji-button:hover,
+.emoji-button.active {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.send-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.send-button:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.send-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.emoji-picker-panel {
+  position: absolute;
+  bottom: 70px;
+  right: 60px;
+  background: var(--bg-primary);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 32px var(--shadow-medium);
+  width: 320px;
+  max-height: 300px;
+  z-index: 20;
+}
+
+.emoji-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.emoji-header h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.close-emoji {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.close-emoji:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.emoji-item {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emoji-item:hover {
+  background: var(--bg-tertiary);
+}
+
+.typing-status {
+  margin-top: 8px;
+  padding-left: 16px;
+}
+
+.typing-status span {
+  font-size: 0.8rem;
+  color: var(--accent-primary);
+  font-style: italic;
+}
+
+.upload-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-left: 16px;
+}
+
+.upload-status span {
+  font-size: 0.8rem;
+  color: var(--accent-primary);
+  font-style: italic;
+}
+
+.recording-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-left: 16px;
+}
+
+.recording-status span {
+  font-size: 0.8rem;
+  color: var(--error-color);
+  font-weight: 500;
+}
+
+.recording-indicator {
+  width: 12px;
+  height: 12px;
+  background: var(--error-color);
+  border-radius: 50%;
+  animation: pulse 1s infinite;
+}
+
+.upload-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--bg-tertiary);
+  border-top: 2px solid var(--accent-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.emoji-grid::-webkit-scrollbar {
+  width: 4px;
+}
+
+.emoji-grid::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.emoji-grid::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 2px;
+}
+
+.emoji-grid::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+@media (max-width: 768px) {
+  .enhanced-message-input {
+    padding: 12px 16px;
+  }
+  
+  .input-container {
+    padding: 6px;
+  }
+  
+  .attachment-button,
+  .emoji-button,
+  .send-button {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .attachment-button svg,
+  .emoji-button svg,
+  .send-button svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .message-textarea {
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: 6px 10px;
+  }
+  
+  .emoji-picker-panel {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    width: 90vw;
+    max-width: 320px;
+  }
+  
+  .attachments-menu {
+    position: fixed;
+    bottom: 80px;
+    left: 20px;
+    right: auto;
+  }
+}
+
+/* Dark theme support */
+[data-theme="dark"] .enhanced-message-input {
+  background: #2c2c2c;
+  border-color: #404040;
+}
+
+[data-theme="dark"] .input-container {
+  background: #404040;
+}
+
+[data-theme="dark"] .input-container:focus-within {
+  border-color: #667eea;
+}
+
+[data-theme="dark"] .message-textarea {
+  color: white;
+}
+
+[data-theme="dark"] .message-textarea::placeholder {
+  color: #bbb;
+}
+
+[data-theme="dark"] .attachment-button,
+[data-theme="dark"] .emoji-button {
+  color: #bbb;
+}
+
+[data-theme="dark"] .attachment-button:hover,
+[data-theme="dark"] .emoji-button:hover,
+[data-theme="dark"] .attachment-button.active,
+[data-theme="dark"] .emoji-button.active {
+  background: #505050;
+  color: white;
+}
+
+[data-theme="dark"] .emoji-picker-panel,
+[data-theme="dark"] .attachments-menu {
+  background: #3c3c3c;
+  color: white;
+}
+
+[data-theme="dark"] .emoji-header {
+  border-color: #505050;
+}
+
+[data-theme="dark"] .emoji-header h4 {
+  color: white;
+}
+
+[data-theme="dark"] .close-emoji {
+  color: #bbb;
+}
+
+[data-theme="dark"] .close-emoji:hover {
+  background: #505050;
+  color: white;
+}
+
+[data-theme="dark"] .emoji-item:hover,
+[data-theme="dark"] .attachments-menu button:hover {
+  background: #505050;
+}
+
+[data-theme="dark"] .attachments-menu button {
+  color: white;
+}
+
+[data-theme="dark"] .char-counter {
+  background: rgba(60, 60, 60, 0.9);
+  color: #bbb;
+}
+
+[data-theme="dark"] .typing-status span {
+  color: #667eea;
+}
