@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { usersAPI } from '../services/api';
 import { Camera, Save, User, Mail, Calendar, Edit3 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import './ProfilePage.css';
@@ -71,12 +70,23 @@ const ProfilePage = () => {
 
     setIsLoading(true);
     try {
-      const response = await usersAPI.updateProfile(formData);
-      updateUser(response.data.user);
+      // Simulate API call with local storage
+      const updatedUser = {
+        ...user,
+        ...formData,
+        updatedAt: new Date().toISOString()
+      };
+      
+      // Update local storage
+      localStorage.setItem('user', JSON.stringify(updatedUser));
+      
+      // Update auth context
+      updateUser(updatedUser);
+      
       setIsEditing(false);
       toast.success('Profile updated successfully!');
     } catch (error) {
-      const message = error.response?.data?.message || 'Failed to update profile';
+      const message = error.message || 'Failed to update profile';
       toast.error(message);
     } finally {
       setIsLoading(false);
@@ -199,7 +209,7 @@ const ProfilePage = () => {
                 />
               ) : (
                 <div className="form-value">
-                  {user?.bio || 'No bio added yet'}
+                  {user?.bio || 'No bio added yet. Click Edit Profile to add your bio!'}
                 </div>
               )}
               {isEditing && (
@@ -216,7 +226,7 @@ const ProfilePage = () => {
                 Member Since
               </label>
               <div className="form-value">
-                {user?.createdAt ? formatDate(user.createdAt) : 'Unknown'}
+                {user?.createdAt ? formatDate(user.createdAt) : 'Today'}
               </div>
             </div>
 

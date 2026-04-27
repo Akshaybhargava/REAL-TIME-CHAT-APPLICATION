@@ -5,6 +5,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { SocketProvider } from './contexts/SocketContext';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
+import ProfilePage from './components/ProfilePage';
 import ChatApp from './components/ChatApp';
 import LoadingSpinner from './components/LoadingSpinner';
 import './App.css';
@@ -59,6 +60,16 @@ function App() {
                 <ProtectedRoute>
                   <SocketProvider>
                     <ChatApp />
+                  </SocketProvider>
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/profile" 
+              element={
+                <ProtectedRoute>
+                  <SocketProvider>
+                    <ProfilePage />
                   </SocketProvider>
                 </ProtectedRoute>
               } 

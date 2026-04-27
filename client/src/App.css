@@ -4,36 +4,59 @@
   box-sizing: border-box;
 }
 
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
 :root {
-  /* Light theme colors */
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8f9fa;
-  --bg-tertiary: #e9ecef;
-  --text-primary: #333333;
-  --text-secondary: #666666;
-  --text-muted: #999999;
-  --border-color: #e1e5e9;
-  --accent-primary: #667eea;
-  --accent-secondary: #764ba2;
-  --success-color: #2ecc71;
+  /* WhatsApp Light Theme - Exact Colors */
+  --bg-primary: #f0f2f5;
+  --bg-secondary: #f0f2f5;
+  --bg-tertiary: #e9edef;
+  --sidebar-bg: #ffffff;
+  --sidebar-hover: #f0f2f5;
+  --chat-bg: #efeae2;
+  --text-primary: #111b21;
+  --text-secondary: #3b4a54;
+  --text-muted: #667781;
+  --text-sidebar: #3b4a54;
+  --border-color: #e9edef;
+  --accent-primary: #00a884;
+  --accent-secondary: #008069;
+  --message-bg-sent: #dcf8c6;
+  --message-bg-received: #ffffff;
+  --success-color: #00a884;
   --error-color: #e74c3c;
   --warning-color: #f39c12;
-  --shadow-light: rgba(0, 0, 0, 0.08);
-  --shadow-medium: rgba(0, 0, 0, 0.15);
+  --shadow-light: rgba(0, 0, 0, 0.05);
+  --shadow-medium: rgba(0, 0, 0, 0.1);
 }
 
 [data-theme="dark"] {
-  /* Dark theme colors */
-  --bg-primary: #2c2c2c;
-  --bg-secondary: #1a1a1a;
-  --bg-tertiary: #2c3e50;
-  --text-primary: #ffffff;
-  --text-secondary: #bbbbbb;
-  --text-muted: #888888;
-  --border-color: #34495e;
-  --accent-primary: #667eea;
-  --accent-secondary: #764ba2;
-  --success-color: #2ecc71;
+  /* WhatsApp Dark Theme */
+  --bg-primary: #0b141a;
+  --bg-secondary: #0b141a;
+  --bg-tertiary: #1a1f23;
+  --sidebar-bg: #111b21;
+  --sidebar-hover: #202c33;
+  --chat-bg: #0b141a;
+  --text-primary: #e9edef;
+  --text-secondary: #8696a0;
+  --text-muted: #667781;
+  --text-sidebar: #8696a0;
+  --border-color: #2a3942;
+  --accent-primary: #00a884;
+  --accent-secondary: #008069;
+  --message-bg-sent: #005c4b;
+  --message-bg-received: #202c33;
+  --success-color: #00a884;
   --error-color: #e74c3c;
   --warning-color: #f39c12;
   --shadow-light: rgba(0, 0, 0, 0.3);
@@ -104,6 +127,7 @@ body {
   color: var(--text-primary);
   min-height: 100vh;
   transition: background-color 0.3s ease, color 0.3s ease;
+  font-size: 14px;
 }
 
 .App {

@@ -1,18 +1,32 @@
 .chat-app {
   display: flex;
   height: 100vh;
-  background: #f8f9fa;
+  width: 100vw;
+  background: var(--bg-secondary);
+  font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
 }
 
 .main-content {
   flex: 1;
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
+  overflow: hidden;
+  margin-left: 340px;
+  background: var(--chat-bg);
+  height: 100vh;
 }
 
 @media (max-width: 768px) {
   .chat-app {
     flex-direction: column;
+  }
+  
+  .main-content {
+    margin-left: 0;
   }
 }
